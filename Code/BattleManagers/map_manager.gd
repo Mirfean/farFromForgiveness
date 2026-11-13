@@ -114,3 +114,6 @@ func draw(cells: Array, tilemap: TileMapLayer, new_cell: Vector2i, clear: bool =
 func clean_all():
 	tilemap_ui.clear()
 	tilemap_affected.clear()
+
+func is_cell_in_map(cell: Vector2i) -> bool:
+	return astargrid.is_in_bounds(cell.x,cell.y)

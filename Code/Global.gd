@@ -30,6 +30,9 @@ enum SIDES {
 
 var grid_size = 16
 
+func _distance(a: Vector2i, b: Vector2i) -> int:
+	return abs(a.x - b.x) + abs(a.y - b.y)
+
 @export_category("DEBUG")
 var DEBUG = true
 

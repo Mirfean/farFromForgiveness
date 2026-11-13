@@ -8,6 +8,6 @@ class_name r_character_stats
 @export var defence: int
 @export var crit_chance: float
 
-@export var character_class: int #To change later
-@export var weapon: r_weapon
+@export var char_class: character_class
+@export var weapons: Array[r_weapon]
 @export var items: Array[r_BattleItem]

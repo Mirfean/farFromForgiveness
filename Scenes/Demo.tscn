@@ -12,11 +12,15 @@
 [ext_resource type="Script" uid="uid://pq6xsrip8iko" path="res://Code/BattleManagers/BattleActionManager.gd" id="3_v3boh"]
 [ext_resource type="Script" uid="uid://8uxtocbq48wh" path="res://Code/BattleManagers/map_manager.gd" id="3_ymvx6"]
 [ext_resource type="PackedScene" uid="uid://b3701tbl7h5pl" path="res://Scenes/movement_info.tscn" id="4_movement_info"]
+[ext_resource type="Script" uid="uid://dh1aq236wcftm" path="res://Code/BattleManagers/BattleTeamsManager.gd" id="5_oolyx"]
 [ext_resource type="Script" uid="uid://ijunqqau2foc" path="res://Code/BattleManagers/BattleAttackManager.gd" id="6_k27g2"]
 [ext_resource type="Script" uid="uid://dw5kgr7xwrjr5" path="res://Code/BattleManagers/MovementManager.gd" id="8_ecetj"]
 [ext_resource type="Script" uid="uid://b8ti7f288oru2" path="res://Code/BattleManagers/BattleItemsManager.gd" id="8_oxmns"]
 [ext_resource type="Script" uid="uid://cykkm7y3kas2w" path="res://Code/BattleManagers/selection_manager.gd" id="9_oilx1"]
 [ext_resource type="Script" uid="uid://cly6eied0n7qx" path="res://Code/BattleItemPreparer.gd" id="10_shrlo"]
+[ext_resource type="Script" uid="uid://cnco1xs4720bv" path="res://Code/Battle_AI/TurnCalculator.gd" id="12_vxpmw"]
+[ext_resource type="Script" uid="uid://drsutbjlgjlnm" path="res://Code/BattleManagers/EnemyValueCalculator.gd" id="13_oolyx"]
+[ext_resource type="Script" uid="uid://7qmne8wawmx7" path="res://Code/Battle_AI/TileEvaluator.gd" id="14_wd530"]
 [ext_resource type="PackedScene" uid="uid://s3p6arnmia2p" path="res://Scenes/items_select_window.tscn" id="15_6aqh6"]
 
 [node name="Node2D" type="Node2D" unique_id=1464242212]
@@ -31,24 +35,32 @@ text = "Siemano"
 
 [node name="BattleStateMachine" parent="." unique_id=1425635360 instance=ExtResource("1_4vemg")]
 
-[node name="BattleTurnManager" type="Node" parent="." unique_id=2122553765 node_paths=PackedStringArray("BattleStateMachine", "movementManager", "mapManager", "attackManager", "selectionModule", "ItemManager", "ItemPreparer", "PlayerContainer", "EnemyContainer")]
+[node name="BattleTurnManager" type="Node" parent="." unique_id=2122553765 node_paths=PackedStringArray("BattleStateMachine", "movementManager", "mapManager", "attackManager", "selectionModule", "TeamsManager", "ItemManager", "ItemPreparer", "enemyAI")]
 script = ExtResource("1_fnnck")
 BattleStateMachine = NodePath("../BattleStateMachine")
 movementManager = NodePath("../MovementManager")
 mapManager = NodePath("../MapManager")
 attackManager = NodePath("AttackManager")
 selectionModule = NodePath("SelectionManager")
+TeamsManager = NodePath("BattleTeamsManager")
 ItemManager = NodePath("ItemManager")
 ItemPreparer = NodePath("ItemPreparer")
 Minion_Items = {
 "Minion1": [ExtResource("3_k83kh")]
 }
-PlayerContainer = NodePath("../PlayerMinions")
-EnemyContainer = NodePath("../EnemyMinions")
+enemyAI = NodePath("TurnCalculator")
 metadata/_custom_type_script = "uid://cnnuxwpher8c1"
 
 [node name="BattleChoiceActionManager" type="Node" parent="BattleTurnManager" unique_id=546555146]
 script = ExtResource("3_h3puh")
+
+[node name="BattleTeamsManager" type="Node" parent="BattleTurnManager" unique_id=548002499 node_paths=PackedStringArray("PlayerContainer", "EnemyContainer", "NeutralContainer", "mapManager")]
+script = ExtResource("5_oolyx")
+PlayerContainer = NodePath("../../PlayerMinions")
+EnemyContainer = NodePath("../../EnemyMinions")
+NeutralContainer = NodePath("../../NeutralMinions")
+mapManager = NodePath("../../MapManager")
+metadata/_custom_type_script = "uid://dh1aq236wcftm"
 
 [node name="SelectionManager" type="Node" parent="BattleTurnManager" unique_id=1182601867 node_paths=PackedStringArray("selection_box")]
 script = ExtResource("9_oilx1")
@@ -71,9 +83,28 @@ itemWindow = NodePath("ItemsSelectWindow")
 
 [node name="ItemsSelectWindow" parent="BattleTurnManager/ItemManager" unique_id=2016971652 groups=["ItemsWindow"] instance=ExtResource("15_6aqh6")]
 
-[node name="ItemPreparer" type="Node" parent="BattleTurnManager" unique_id=942937576 node_paths=PackedStringArray("turnMan")]
+[node name="ItemPreparer" type="Node" parent="BattleTurnManager" unique_id=942937576 node_paths=PackedStringArray("teamsManager")]
 script = ExtResource("10_shrlo")
-turnMan = NodePath("..")
+teamsManager = NodePath("../BattleTeamsManager")
+
+[node name="TurnCalculator" type="Node" parent="BattleTurnManager" unique_id=796484969 node_paths=PackedStringArray("mapManager", "enemyValueCalculator")]
+script = ExtResource("12_vxpmw")
+mapManager = NodePath("../../MapManager")
+enemyValueCalculator = NodePath("EnemyValueCalculator")
+metadata/_custom_type_script = "uid://cnco1xs4720bv"
+
+[node name="EnemyValueCalculator" type="Node" parent="BattleTurnManager/TurnCalculator" unique_id=1658220329 node_paths=PackedStringArray("moveManager", "teamsManager", "mapManager", "tileEvaluator")]
+script = ExtResource("13_oolyx")
+moveManager = NodePath("../../../MovementManager")
+teamsManager = NodePath("../../BattleTeamsManager")
+mapManager = NodePath("../../../MapManager")
+tileEvaluator = NodePath("../TileEvaluator")
+metadata/_custom_type_script = "uid://drsutbjlgjlnm"
+
+[node name="TileEvaluator" type="Node" parent="BattleTurnManager/TurnCalculator" unique_id=781985618 node_paths=PackedStringArray("mapManager")]
+script = ExtResource("14_wd530")
+mapManager = NodePath("../../../MapManager")
+metadata/_custom_type_script = "uid://7qmne8wawmx7"
 
 [node name="MapManager" type="Node" parent="." unique_id=321512181 node_paths=PackedStringArray("main_tilemap", "tilemap_ui", "tilemap_affected")]
 script = ExtResource("3_ymvx6")
@@ -81,9 +112,10 @@ main_tilemap = NodePath("../TileMaps/TileMapLayer")
 tilemap_ui = NodePath("../TileMaps/Path")
 tilemap_affected = NodePath("../TileMaps/Affected")
 
-[node name="MovementManager" type="Node" parent="." unique_id=949361381 node_paths=PackedStringArray("mapManager") groups=["MovementManager"]]
+[node name="MovementManager" type="Node" parent="." unique_id=949361381 node_paths=PackedStringArray("mapManager", "teamsManager") groups=["MovementManager"]]
 script = ExtResource("8_ecetj")
 mapManager = NodePath("../MapManager")
+teamsManager = NodePath("../BattleTurnManager/BattleTeamsManager")
 
 [node name="TileMaps" type="Node" parent="." unique_id=66138415]
 
@@ -127,6 +159,7 @@ zoom = Vector2(3.015, 3.015)
 [node name="PlayerMinions" type="Node" parent="." unique_id=919215767]
 
 [node name="Lg1" parent="PlayerMinions" unique_id=593328418 groups=["Player_char"] instance=ExtResource("2_hlwta")]
+position = Vector2(0, 32)
 id = "Minion1"
 
 [node name="Lg2" parent="PlayerMinions" unique_id=2103453396 groups=["Player_char"] instance=ExtResource("2_hlwta")]
@@ -136,17 +169,21 @@ movement = 5
 
 [node name="Lg3" parent="PlayerMinions" unique_id=1034769860 groups=["Player_char"] instance=ExtResource("2_hlwta")]
 position = Vector2(32, -48)
+id = "Minion3"
 
 [node name="Lg4" parent="PlayerMinions" unique_id=1719327652 groups=["Player_char"] instance=ExtResource("2_hlwta")]
 position = Vector2(64, -16)
+id = "Minion4"
 
 [node name="Lg5" parent="PlayerMinions" unique_id=1758236086 groups=["Player_char"] instance=ExtResource("2_hlwta")]
 position = Vector2(64, 48)
+id = "Minion5"
 
 [node name="EnemyMinions" type="Node" parent="." unique_id=1255838348]
 
 [node name="oponent" parent="EnemyMinions" unique_id=1535029483 instance=ExtResource("3_hrj8l")]
-position = Vector2(-32, 16)
+position = Vector2(64, -48)
 id = "Oponent1"
+movement = 3
 
 [node name="NeutralMinions" type="Node" parent="." unique_id=174572424]

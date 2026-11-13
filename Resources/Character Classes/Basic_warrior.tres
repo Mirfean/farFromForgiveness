@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="character_class" format=3 uid="uid://c47ntxyyr2ap2"]
+
+[ext_resource type="Script" uid="uid://c6m7e723gwn5r" path="res://Code/character_class.gd" id="1_hm2a6"]
+
+[resource]
+script = ExtResource("1_hm2a6")
+class_title = "Basic Warrior"
+weightAttack = 80.0
+weightTerrain = null
+weightSafety = 10.0
+weightIsolation = null
+metadata/_custom_type_script = "uid://c6m7e723gwn5r"

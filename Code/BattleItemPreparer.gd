@@ -2,7 +2,7 @@ extends Node
 class_name BattleItemPreparer
 
 @export_group("DEBUG")
-@export var turnMan: BattleTurnManager
+@export var teamsManager: BattleTeamsManager
 
 
 func prepare_items(minion_items: Dictionary, minions: Array):
@@ -11,7 +11,7 @@ func prepare_items(minion_items: Dictionary, minions: Array):
 	for minion in minion_items:
 		var index = -1
 		for minio in minions:
-			if minio.id == minion.id:
+			if minio.id == minion:
 				index = minions.find(minio)
 		if index != -1:
 			for item in minion_items[minion]:
@@ -28,7 +28,7 @@ func DEBUG_create_list() -> Dictionary:
 	var debug_items = {}
 	var potek = load("res://Resources/items/heal_potion.tres")
 	
-	debug_items[turnMan.player_minions[0]] = [potek, potek]
-	debug_items[turnMan.player_minions[1]] = [potek]
+	debug_items[teamsManager.PlayerTeam[0].id] = [potek, potek]
+	debug_items[teamsManager.PlayerTeam[1].id] = [potek]
 	
 	return debug_items

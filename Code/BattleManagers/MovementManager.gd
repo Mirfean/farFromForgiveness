@@ -16,10 +16,11 @@ var starting_cell: Vector2i
 var movement_path: Array
 var current_minion_remaining_movement: int
 
+@export var teamsManager: BattleTeamsManager
+
 func _ready() -> void:
 	pass
 
-# Taken from internet :>
 func get_reachable_cells(start_cell: Vector2i, max_movement: int) -> Dictionary:
 	var astargrid = mapManager.astargrid
 	print_debug("For " + str(start_cell) )
@@ -37,6 +38,9 @@ func get_reachable_cells(start_cell: Vector2i, max_movement: int) -> Dictionary:
 			var neighbor: Vector2i = current_cell + dir
 			
 			if astargrid.is_point_solid(neighbor):
+				continue
+
+			if teamsManager.get_unit_at_cell(neighbor) != null:
 				continue
 
 			var tile_weight: int = int(astargrid.get_point_weight_scale(neighbor))

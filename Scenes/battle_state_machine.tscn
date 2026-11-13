@@ -12,10 +12,13 @@
 [ext_resource type="Script" uid="uid://r8fwhjc1c34o" path="res://Code/STATES/Battle/Bstate_player_choose_target.gd" id="7_wsdno"]
 [ext_resource type="Script" uid="uid://cl2l0gkt6oueh" path="res://Code/STATES/Battle/Bstate_player_end_turn.gd" id="8_8vd7r"]
 [ext_resource type="Script" uid="uid://didabe050nrvb" path="res://Code/STATES/Battle/Bstate_player_choose_defend.gd" id="8_f700d"]
+[ext_resource type="Script" uid="uid://b5p3at1djpk1e" path="res://Code/STATES/Battle/Bstate_start_enemy_turn.gd" id="13_epmc6"]
+[ext_resource type="Script" uid="uid://cnovikkeoprio" path="res://Code/STATES/Battle/Bstate_enemy_choose_minion.gd" id="14_ly1hm"]
+[ext_resource type="Script" uid="uid://b44ji3v54kfcc" path="res://Code/STATES/Battle/Bstate_enemy_take_action.gd" id="15_jswc0"]
 
 [node name="BattleStateMachine" type="Node" unique_id=1425635360 node_paths=PackedStringArray("current_state")]
 script = ExtResource("1_yrjsm")
-current_state = NodePath("Bstate_start_player_turn")
+current_state = NodePath("Bstate_start_enemy_turn")
 
 [node name="Bstate_start_player_turn" type="Node" parent="." unique_id=546719923]
 script = ExtResource("1_2rlyr")
@@ -49,3 +52,22 @@ script = ExtResource("7_f700d")
 
 [node name="Bstate_player_end_turn" type="Node" parent="." unique_id=1138322370]
 script = ExtResource("8_8vd7r")
+
+[node name="Bstate_start_enemy_turn" type="Node" parent="." unique_id=121785600]
+script = ExtResource("13_epmc6")
+
+[node name="Bstate_enemy_choose_minion" type="Node" parent="." unique_id=882361772]
+script = ExtResource("14_ly1hm")
+
+[node name="Bstate_enemy_take_action" type="Node" parent="." unique_id=183916532]
+script = ExtResource("15_jswc0")
+
+[node name="Bstate_enemy_attack" type="Node" parent="." unique_id=1254270865]
+
+[node name="Bstate_enemy_use_item" type="Node" parent="." unique_id=1768210774]
+
+[node name="Bstate_enemy_cleanup" type="Node" parent="." unique_id=394673299]
+
+[node name="Bstate_enemy_end_action" type="Node" parent="." unique_id=1635081615]
+
+[node name="Bstate_enemy_end_turn" type="Node" parent="." unique_id=805779480]
