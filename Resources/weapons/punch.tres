@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_rlx1e")
 name_ = "Punch"
+description = "They are always close at...hand"
 power = 1
 max_range = 1
 min_range = 1

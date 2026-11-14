@@ -25,8 +25,9 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Oponent" type="CharacterBody2D" unique_id=191306439 node_paths=PackedStringArray("stats") groups=["Enemy_char"]]
+[node name="Oponent" type="CharacterBody2D" unique_id=191306439 node_paths=PackedStringArray("raycast", "stats") groups=["Enemy_char"]]
 script = ExtResource("1_al225")
+raycast = NodePath("RayCast2D")
 stats = NodePath("Stats")
 r_stats = ExtResource("2_bjnrk")
 movement = 5
@@ -46,6 +47,11 @@ shape = SubResource("RectangleShape2D_r5vir")
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_hg7l8")
 centered = false
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1262833177]
+self_modulate = Color(0.7933751, 0.09721158, 0.5017716, 1)
+position = Vector2(8, 8)
+target_position = Vector2(16, 0)
 
 [node name="DebugText" type="RichTextLabel" parent="." unique_id=1669193838]
 offset_left = -11.0

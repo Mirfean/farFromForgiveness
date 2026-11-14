@@ -17,6 +17,7 @@ enum battle_phase {
 @export var selectionModule: selection_module
 
 @export var TeamsManager: BattleTeamsManager
+@export var enemyAiManager: BattleEnemyAiManager
 
 @export_category("Items")
 @export var ItemManager: BattleItemsManager
@@ -37,8 +38,6 @@ var minions_this_turn: Dictionary
 var selectable_minions: Array
 
 var movement_path: Array = []
-
-@export var enemyAI: TurnCalculator
 
 func _ready() -> void:
 	var debug_phase = battle_phase.enemy
@@ -226,7 +225,7 @@ func minion_attack() -> void:
 	current_minion.used_this_turn = true
 	match CURRENT_ACTION:
 		"ATTACK":
-			attackManager.perform_attack(current_minion, "", current_target)
+			attackManager.perform_attack(current_minion, current_prop, current_target)
 		"ITEM":
 			if attackManager.perform_item(current_minion, current_prop, current_target):
 				print("Success item use")
@@ -336,7 +335,7 @@ func item_selected(id: int):
 func CalculatePossibleMoves():
 	print("Calculating...")
 	await get_tree().process_frame
-	enemyAI.calculate_early_turn_moves(TeamsManager.EnemyTeam)
+	enemyAiManager.startNewTurn(TeamsManager.get_team(GLOBAL.SIDES.enemy))
 	pass
 
 #endregion

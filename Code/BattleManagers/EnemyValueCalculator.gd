@@ -3,11 +3,9 @@ class_name EnemyValueCalculator
 
 #To brzydko tutaj, później zmienić by gdzie indziej też liczyło
 @export var moveManager: MovementManager
-
 @export var teamsManager: BattleTeamsManager
-
-
 @export var mapManager: MapManager
+
 @export var tileEvaluator: TileEvaluator
 
 

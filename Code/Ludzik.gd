@@ -53,3 +53,24 @@ func prepare_eq():
 func use_item(id: int):
 	if not equipment[id].use():
 		equipment.remove_at(id)
+		
+func move(vector: Vector2i):
+	var destination = Vector2(vector.x, vector.y) * GLOBAL.grid_size
+	raycast.target_position = destination
+	raycast.force_raycast_update()
+	if not raycast.is_colliding():
+		global_position += destination
+		update_grid_position(vector)
+	else:
+		var collider = raycast.get_collider()
+		print(collider.name)
+
+func move_global(vector: Vector2):
+	#Na razie tylko dla enemy więc wywalam ten raycast
+	#raycast.target_position = vector
+	#raycast.force_raycast_update()
+	#if not raycast.is_colliding():
+	global_position = vector
+	update_grid_position(vector)
+	#else:
+		#var collider = raycast.get_collider()

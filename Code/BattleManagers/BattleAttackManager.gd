@@ -11,15 +11,20 @@ func calculate_damage():
 	print_debug("calculating dmg...")
 
 #TODO Może te dane będą wysyłane przy preview?
-func perform_attack(attacker: Ludzik, chosen_attack: String, defender: Ludzik):
-	if defender:
-		var attacker_weapon = attacker.stats.weapon_stats
-		var defender_weapon = defender.stats.weapon_stats
-		defender.modify_hp(-attacker_weapon.power)
-		attacker.modify_hp(-defender_weapon.power)
-		print("Hp after attack %s/%s vs %s/%s" % [attacker.stats.hp,attacker.stats.max_hp, defender.stats.hp, defender.stats.max_hp])
-	else:
+func perform_attack(attacker: Ludzik, weapon: weapon_info, defender: Ludzik):
+	if not defender:
 		print_debug("Hitting empty space")
+		return
+	var attacker_weapon = weapon
+	
+	#TODO sprawdzić jeszcze czy defender może odpowiedzieć :>
+	var defender_weapon = defender.stats.weapon_stats
+	
+	defender.modify_hp(-attacker_weapon.power)
+	attacker.modify_hp(-defender_weapon.power)
+	print("Hp after attack %s/%s vs %s/%s" % [attacker.stats.hp,attacker.stats.max_hp, defender.stats.hp, defender.stats.max_hp])
+	
+	#TODO Dodać tutaj post-attack checki typu -> Wyślij do broni że spada jej wytrzymałość, zużywają się rzeczy, spada mana itd
 
 #TODO Dodać żeby móc to robić na puste pola później?
 func perform_item(user: Ludzik, item: BattleItem, target: Ludzik) -> bool:

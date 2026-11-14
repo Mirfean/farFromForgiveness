@@ -5,17 +5,16 @@ class_name TurnCalculator
 
 @export var enemyValueCalculator: EnemyValueCalculator
 
-
-var current_turn_calulation: Dictionary = {} #key -> Ludzik, value -> Dictionary of moves and their values
-
-func calculate_early_turn_moves(units: Array):
-	for unit in units:
-		var unit_value = enemyValueCalculator.calculate_moves(unit)
-		#Posortować movesy po wartości
-		unit_value = sort_moves(unit_value)
-		current_turn_calulation[unit] = unit_value
-
-
+func calculate_early_turn_moves(unit: Ludzik):
+	var unit_value = enemyValueCalculator.calculate_moves(unit)
+	if unit_value.is_empty():
+		print_debug("No moves available!")
+		return
+	unit_value = sort_moves(unit_value)
+	#Później wrzucić jakieś może top 10 i wybrać najlepszy względem czegoś
+	print("Best move {unit_value.keys()[0]}")
+	return unit_value.keys()[0]
+	
 func sort_moves(moves: Dictionary) -> Dictionary:
 	var keys = moves.keys()
 	keys.sort_custom(func(a, b): return moves[a] > moves[b])
