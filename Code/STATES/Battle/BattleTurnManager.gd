@@ -336,6 +336,6 @@ func CalculatePossibleMoves():
 	print("Calculating...")
 	await get_tree().process_frame
 	enemyAiManager.startNewTurn(TeamsManager.get_team(GLOBAL.SIDES.enemy))
-	pass
+	begin_player_phase()
 
 #endregion

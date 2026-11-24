@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_bhfww")
+name_ = "Basic Bow"
 power = 3
 max_range = 2
 min_range = 2

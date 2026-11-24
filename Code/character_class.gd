@@ -13,3 +13,4 @@ class_name character_class
 @export_category("Limits of class")
 @export var available_weapon_types: Array
 @export var available_spells: Array
+@export var counters_per_turn: int = 1

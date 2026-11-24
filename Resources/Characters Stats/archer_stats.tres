@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="r_character_stats" format=3 uid="uid://bnjmg2fhnkd2d"]
+
+[ext_resource type="Resource" uid="uid://cs5f5dudr5nwc" path="res://Resources/Character Classes/Basic_archer.tres" id="1_j55ar"]
+[ext_resource type="Script" uid="uid://enxurtse0k1m" path="res://Code/resources/r_BattleItem.gd" id="2_6xqtq"]
+[ext_resource type="Script" uid="uid://cahiu86ipoto8" path="res://Code/resources/r_character_stats.gd" id="3_pk40t"]
+[ext_resource type="Script" uid="uid://braor23n6ivl1" path="res://Code/resources/r_weapon.gd" id="4_hpuby"]
+[ext_resource type="Resource" uid="uid://dg7d8nks0s7yk" path="res://Resources/weapons/bow.tres" id="5_noyvs"]
+[ext_resource type="Resource" uid="uid://bcf33ufi4defw" path="res://Resources/weapons/punch.tres" id="6_motm3"]
+
+[resource]
+script = ExtResource("3_pk40t")
+hp = 3
+movement = 2
+char_class = ExtResource("1_j55ar")
+weapons = Array[ExtResource("4_hpuby")]([ExtResource("5_noyvs"), ExtResource("6_motm3")])
+metadata/_custom_type_script = "uid://cahiu86ipoto8"

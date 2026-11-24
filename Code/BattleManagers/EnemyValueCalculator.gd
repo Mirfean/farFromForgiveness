@@ -22,7 +22,7 @@ func get_all_moves(minion: Ludzik) -> Array:
 			var weapon = minion.stats.weapons[weapon_id]
 			var targets = get_units_in_range(tile, weapon.min_range, weapon.max_range)
 			for target in targets:
-				if target == minion:
+				if target.side == minion.side:
 					continue
 				#Dla każdego celu stworzyć ruch Atak/umiejka-Cel(ludek)
 				var move = {"new_position": tile, "action": "attack", "weapon": weapon, "target": target}
@@ -76,7 +76,11 @@ func calculate_moves(minion: Ludzik) -> Dictionary:
 		#Wycena ze względu na to czy przeciwnik jest w stanie się odegrać (tylko przy ataku? Później może zaklęcie)
 		if move["action"] == "attack":
 			calculated_moves[move] += revenge_possible(minion, move)
-
+			
+	
+	#Jeśli nie ma oponentów i jak kogoś/siebie healnąć
+	
+	
 	return calculated_moves
 
 

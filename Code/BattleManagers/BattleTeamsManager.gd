@@ -71,3 +71,15 @@ func update_grid_positions() -> void:
 		if unit is Ludzik:
 			var grid_position: Vector2i = mapManager.calculate_grid_position(mapManager.main_tilemap, unit.global_position)
 			unit.setup_grid_position(grid_position)
+
+func find_and_kill(minion: Ludzik):
+	PlayerTeam.erase(minion)
+	EnemyTeam.erase(minion) 
+	NeutralTeam.erase(minion)
+	minion.kill_me()
+
+func find_in_team(minion: Ludzik, group: Array):
+	for unit in group:
+		if minion == unit:
+			return minion
+	return null

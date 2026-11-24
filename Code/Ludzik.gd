@@ -36,13 +36,15 @@ func teleport(pos: Vector2i):
 	setup_grid_position(pos)
 	global_position = Vector2(pos) * GLOBAL.grid_size
 
-func modify_hp(value: int):
+func modify_hp(value: int) -> bool:
 	#TODO dodać tu później armor
 	stats.hp = clamp(stats.hp + value, 0, stats.max_hp)
 	debug_text.text = "%s/%s" % [stats.hp, stats.max_hp]
 	#TODO jakiś tutaj overheal można dać jeśli postać będzie miała taki perk/klasę
 	if stats.hp == 0:
-		print_debug("hehe, dead")
+		print_debug(self.name, " died")
+		return false
+	return true
 		
 func prepare_eq():
 	for r_item in r_stats.items:
@@ -74,3 +76,6 @@ func move_global(vector: Vector2):
 	update_grid_position(vector)
 	#else:
 		#var collider = raycast.get_collider()
+
+func kill_me():
+	queue_free()

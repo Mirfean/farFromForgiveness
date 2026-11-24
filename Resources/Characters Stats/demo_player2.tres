@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="r_character_stats" format=3 uid="uid://cveh07d43gwu8"]
+
+[ext_resource type="Resource" uid="uid://c47ntxyyr2ap2" path="res://Resources/Character Classes/Basic_warrior.tres" id="1_foje5"]
+[ext_resource type="Script" uid="uid://enxurtse0k1m" path="res://Code/resources/r_BattleItem.gd" id="2_uoqe6"]
+[ext_resource type="Resource" uid="uid://bqbkci6urpis8" path="res://Resources/items/heal_potion.tres" id="3_o0rh7"]
+[ext_resource type="Script" uid="uid://cahiu86ipoto8" path="res://Code/resources/r_character_stats.gd" id="4_mfsgw"]
+[ext_resource type="Script" uid="uid://braor23n6ivl1" path="res://Code/resources/r_weapon.gd" id="5_gk0ut"]
+[ext_resource type="Resource" uid="uid://bcf33ufi4defw" path="res://Resources/weapons/punch.tres" id="6_y6kyr"]
+
+[resource]
+script = ExtResource("4_mfsgw")
+hp = 1
+movement = 3
+additional_movement = 1
+attack = 2
+char_class = ExtResource("1_foje5")
+weapons = Array[ExtResource("5_gk0ut")]([ExtResource("6_y6kyr")])
+items = Array[ExtResource("2_uoqe6")]([ExtResource("3_o0rh7")])
+metadata/_custom_type_script = "uid://cahiu86ipoto8"

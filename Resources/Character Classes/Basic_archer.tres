@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="character_class" format=3 uid="uid://cs5f5dudr5nwc"]
+
+[ext_resource type="Script" uid="uid://c6m7e723gwn5r" path="res://Code/character_class.gd" id="1_mxbv6"]
+
+[resource]
+script = ExtResource("1_mxbv6")
+class_title = "Basic Archer"
+weightAttack = 100.0
+weightTerrain = null
+weightSafety = null
+weightIsolation = null
+metadata/_custom_type_script = "uid://c6m7e723gwn5r"
