@@ -12,6 +12,9 @@ class_name BattleTeamsManager
 
 @export var mapManager: MapManager
 
+signal AllyDied
+signal EnemyDied
+
 func setup_teams():
 	PlayerTeam = PlayerContainer.get_children() as Array[Ludzik]
 	EnemyTeam = EnemyContainer.get_children() as Array[Ludzik]
@@ -54,7 +57,10 @@ func get_teams() -> Array:
 	var teams = []
 	teams.append_array(PlayerTeam)
 	teams.append_array(EnemyTeam)
-	teams.append_array(NeutralTeam)	
+	teams.append_array(NeutralTeam)
+	
+	teams = teams.filter(func(x): return x != null)
+	
 	return teams
 	
 	
@@ -73,10 +79,16 @@ func update_grid_positions() -> void:
 			unit.setup_grid_position(grid_position)
 
 func find_and_kill(minion: Ludzik):
-	PlayerTeam.erase(minion)
-	EnemyTeam.erase(minion) 
-	NeutralTeam.erase(minion)
-	minion.kill_me()
+	if PlayerTeam.has(minion):
+		PlayerTeam.erase(minion)
+		AllyDied.emit(minion)
+	elif EnemyTeam.has(minion):
+		EnemyTeam.erase(minion)
+		EnemyDied.emit(minion)
+	elif NeutralTeam.has(minion): 
+		NeutralTeam.erase(minion)
+		#TODO signal na neutral jak zacznę dodawać
+	await minion.kill_me()
 
 func find_in_team(minion: Ludzik, group: Array):
 	for unit in group:

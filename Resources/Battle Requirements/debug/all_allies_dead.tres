@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="r_battle_requirement" format=3 uid="uid://blyhdplsrh368"]
+
+[ext_resource type="Script" uid="uid://bd22m2tu5qq8o" path="res://Code/resources/r_battle_requirement.gd" id="1_yxs3x"]
+
+[resource]
+script = ExtResource("1_yxs3x")
+title = "All allies are dead :("
+type = 1
+metadata/_custom_type_script = "uid://bd22m2tu5qq8o"

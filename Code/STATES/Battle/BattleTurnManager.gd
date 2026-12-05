@@ -24,6 +24,8 @@ enum battle_phase {
 @export var ItemPreparer: BattleItemPreparer
 @export var Minion_Items: Dictionary = {}
 
+@export var battleReqs: BattleResultManager
+
 var current_phase: battle_phase = battle_phase.player
 
 var current_minion: Ludzik
@@ -32,10 +34,7 @@ var current_prop: PropObject
 var current_target_position: Vector2i
 var current_target: Ludzik
 
-var selection_index: int = 0
-
 var minions_this_turn: Dictionary
-var selectable_minions: Array
 
 var movement_path: Array = []
 
@@ -97,22 +96,35 @@ func connect_state_signals() -> void:
 	var after_player_action = BattleStateMachine.get_state("Bstate_player_end_action")
 	if after_player_action:
 		if after_player_action.has_signal("action_performed"):
-			#TODO change it to something logical
 			after_player_action.action_performed.connect(finish_action)
+			after_player_action.selectionModule = selectionModule
 			print_debug("action end")
+	
+	var after_player_turn = BattleStateMachine.get_state("Bstate_player_end_turn")
+	if after_player_turn:
+		if after_player_turn.has_signal("end_player_turn"):
+			after_player_turn.end_player_turn.connect(end_player_turn)
 			
 	var enemy_choose_minion = BattleStateMachine.get_state("Bstate_enemy_choose_minion")
 	if enemy_choose_minion:
 		if enemy_choose_minion.has_signal("StartCalculation"):
 			enemy_choose_minion.StartCalculation.connect(CalculatePossibleMoves)
+	
+	var enemy_end_turn = BattleStateMachine.get_state("Bstate_enemy_end_turn")
+	if enemy_end_turn:
+		if enemy_end_turn.has_signal("ready_for_next_turn"):
+			enemy_end_turn.ready_for_next_turn.connect(end_enemy_turn)
+	
+	
 
 #One time on start of battle
 func refresh_player_minions() -> void:
+	selectionModule.clear()
 	print_debug("Refresh player's minions")
 	TeamsManager.refresh_team(GLOBAL.SIDES.allies)
 	for minion in TeamsManager.get_team(GLOBAL.SIDES.allies):
 		if minion is Ludzik:
-			selectable_minions.append(minion)
+			selectionModule.selection_minions.append(minion) 
 			minion.used_this_turn = false
 
 func refresh_enemy_minions() -> void:
@@ -120,14 +132,12 @@ func refresh_enemy_minions() -> void:
 	TeamsManager.refresh_team(GLOBAL.SIDES.enemy)
 	for minion in TeamsManager.EnemyTeam:
 		if minion is Ludzik:
-			selectable_minions.append(minion)
 			minion.used_this_turn = false
 
 func cleaner():
 	current_minion = null
 	current_target_position = Vector2i(-4444,-5555)
 	movementManager.cleaner()
-	selection_index = 0
 
 #region PHASES
 
@@ -150,43 +160,34 @@ func begin_enemy_phase() -> void:
 	refresh_enemy_minions()
 	minions_this_turn = mapManager.set_grid_positions(TeamsManager.EnemyTeam)
 	update_grid_pos_for_selection(minions_this_turn)
-
 	start_enemy_round()
 
 func next_player_turn():
-	if len(minions_this_turn) == 0:
-		print_debug("End player's round")
-		start_enemy_round()
-		return
-	
 	movement_path.clear()
 	cleaner()
 	start_selection_by_module(0)
+
+func end_player_turn():
+	begin_enemy_phase()
+	
+	pass
 
 func start_enemy_round():
 	print("Enemy turn")
 	pass
 	
+func end_enemy_turn():
+	begin_player_phase() 
 	
 func start_selection_by_module(id: int):
 	selectionModule.start_selection()
-	selectionModule.move_box(selectable_minions[0].global_position)
+	selectionModule.move_box(selectionModule.selection_minions[0].global_position)
 
 func on_minion_change(side: bool):
-	if side:
-		selection_index += 1
-	else:
-		selection_index -= 1
-		
-	if selection_index < 0:
-		selection_index = len(selectable_minions) - 1
-	elif selection_index >= len(selectable_minions):
-		selection_index = 0
-	
-	selectionModule.move_box(selectable_minions[selection_index].global_position)
+	selectionModule.next_minion(side)
 
 func on_minion_selected(id: int) -> void:
-	current_minion = selectable_minions[selection_index]
+	current_minion = selectionModule.selection_minions[selectionModule.selection_index]
 	print_debug(current_minion.name)
 	selectionModule.stop_selection()
 
@@ -220,7 +221,7 @@ func on_target_selected(target: Vector2i) -> void:
 	var target_object = check_minion_on_position(current_target_position)
 	if target_object.size() > 0:
 		current_target = target_object[0]
-		
+
 func minion_attack() -> void:
 	current_minion.used_this_turn = true
 	match CURRENT_ACTION:
@@ -233,12 +234,10 @@ func minion_attack() -> void:
 				print("Incorrent item use")
 
 func finish_action() -> void:
-	if selectable_minions.has(current_minion):
-		selectable_minions.erase(current_minion)
+	if selectionModule.selection_minions.has(current_minion):
+		selectionModule.selection_minions.erase(current_minion)
 	minions_this_turn.erase(current_minion)
-	
 	cleaner()
-	next_player_turn()
 
 func on_action_selected(action: String) -> void:
 	match action:
@@ -270,6 +269,7 @@ func on_battle_started() -> void:
 
 func on_battle_ended() -> void:
 	#TODO Dodać logikę końca bitwy
+	print_debug("Battle is complete!")
 	pass
 
 func reset_turn_flags() -> void:
@@ -281,10 +281,10 @@ func reset_turn_flags() -> void:
 	
 func update_grid_pos_for_selection(minions: Dictionary):
 	for key in minions:
-		var indexik = selectable_minions.find(minions[key])
+		var indexik = selectionModule.selection_minions.find(minions[key])
 		if indexik >= 0:
-			selectable_minions[indexik].grid_position.x = key.x
-			selectable_minions[indexik].grid_position.y = key.y
+			selectionModule.selection_minions[indexik].grid_position.x = key.x
+			selectionModule.selection_minions[indexik].grid_position.y = key.y
 
 func get_targetable() -> Array:
 	# TODO Wziąć od gracza zasięg broni
@@ -335,7 +335,7 @@ func item_selected(id: int):
 func CalculatePossibleMoves():
 	print("Calculating...")
 	await get_tree().process_frame
-	enemyAiManager.startNewTurn(TeamsManager.get_team(GLOBAL.SIDES.enemy))
-	begin_player_phase()
-
+	
+	
+	
 #endregion

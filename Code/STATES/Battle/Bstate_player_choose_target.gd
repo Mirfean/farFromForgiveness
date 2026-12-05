@@ -68,7 +68,7 @@ func move_to_target(direction: Vector2i) -> void:
 
 func move_selection_to_cell(cell: Vector2i) -> void:
 	var local_position = map_manager.main_tilemap.map_to_local(cell)
-	select_module.move_box(map_manager.main_tilemap.to_global(Vector2(local_position.x-(GLOBAL.grid_size/2), local_position.y-(GLOBAL.grid_size/2))))
+	select_module.move_box(map_manager.main_tilemap.to_global(Vector2(local_position.x-(GLOBAL.grid_size/2), local_position.y-(GLOBAL.grid_size/2))), false)
 	moved_to.emit(cell)
 
 func perform_attack() -> void:

@@ -22,6 +22,8 @@ Juicee="*uid://b36fwfvmmv0xc"
 
 [display]
 
+window/size/viewport_width=1280
+window/size/viewport_height=720
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 
@@ -37,6 +39,11 @@ Player="Main character"
 DEBUG_BattleState=""
 MovementManager=""
 ItemsWindow=""
+BattleReqs=""
+
+[gui]
+
+theme/custom_font="uid://ck4g6fdp2wpe2"
 
 [input]
 

@@ -17,6 +17,7 @@ var movement_path: Array
 var current_minion_remaining_movement: int
 
 @export var teamsManager: BattleTeamsManager
+@export var selectionManager: selection_module
 
 func _ready() -> void:
 	pass
@@ -74,7 +75,7 @@ func setup_new_minion(minion: Ludzik):
 func checkMovement(move: Vector2i):
 	if current_minion == null:
 		return
-
+	selectionManager.move_camera(current_minion.global_position)
 	var current_cell = current_minion.grid_position
 	var target_cell = current_cell + move
 	var tile_to_check = mapManager.main_tilemap.get_cell_tile_data(target_cell)

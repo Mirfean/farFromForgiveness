@@ -78,4 +78,5 @@ func move_global(vector: Vector2):
 		#var collider = raycast.get_collider()
 
 func kill_me():
+	get_parent().remove_child(self)
 	queue_free()

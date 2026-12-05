@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="r_battle_requirement" format=3 uid="uid://decckyc128vfo"]
+
+[ext_resource type="Script" uid="uid://bd22m2tu5qq8o" path="res://Code/resources/r_battle_requirement.gd" id="1_fjpji"]
+
+[resource]
+script = ExtResource("1_fjpji")
+title = "Defeat all enemies"
+metadata/_custom_type_script = "uid://bd22m2tu5qq8o"

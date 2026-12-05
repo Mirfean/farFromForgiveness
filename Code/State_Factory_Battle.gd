@@ -37,7 +37,7 @@ func get_current_state():
 	return current_state
 
 func on_child_transition(state, new_state_name):
-	if state != current_state:
+	if state != current_state: 
 		return
 		
 	var new_state = states.get(new_state_name)
@@ -48,7 +48,8 @@ func on_child_transition(state, new_state_name):
 	if current_state:
 		current_state.Exit()
 	
-	current_state = new_state	
+	
+	current_state = new_state
 	new_state.Enter()
 	
 	if GLOBAL.DEBUG and current_state:

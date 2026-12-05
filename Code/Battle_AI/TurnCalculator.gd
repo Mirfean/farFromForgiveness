@@ -5,7 +5,7 @@ class_name TurnCalculator
 
 @export var enemyValueCalculator: EnemyValueCalculator
 
-func calculate_early_turn_moves(unit: Ludzik):
+func calculate_enemy_moves(unit: Ludzik):
 	var unit_value = enemyValueCalculator.calculate_moves(unit)
 	if unit_value.is_empty():
 		print_debug("No moves available! Minion will wait")

@@ -6,6 +6,6 @@ signal StartCalculation
 func Enter():
 	StartCalculation.emit()
 
-func MinionChoosed():
-	Transitioned.emit(self, "Bstate_enemy_action")
+func MinionSelected():
+	Transitioned.emit(self, "Bstate_enemy_take_action")
  

@@ -15,6 +15,8 @@
 [ext_resource type="Script" uid="uid://b5p3at1djpk1e" path="res://Code/STATES/Battle/Bstate_start_enemy_turn.gd" id="13_epmc6"]
 [ext_resource type="Script" uid="uid://cnovikkeoprio" path="res://Code/STATES/Battle/Bstate_enemy_choose_minion.gd" id="14_ly1hm"]
 [ext_resource type="Script" uid="uid://b44ji3v54kfcc" path="res://Code/STATES/Battle/Bstate_enemy_take_action.gd" id="15_jswc0"]
+[ext_resource type="Script" uid="uid://d3ga3xb3oteqd" path="res://Code/STATES/Battle/Bstate_enemy_end_action.gd" id="16_jswc0"]
+[ext_resource type="Script" uid="uid://buknp4iyewq0" path="res://Code/STATES/Battle/Bstate_enemy_end_turn.gd" id="17_sx3xb"]
 
 [node name="BattleStateMachine" type="Node" unique_id=1425635360 node_paths=PackedStringArray("current_state")]
 script = ExtResource("1_yrjsm")
@@ -62,12 +64,8 @@ script = ExtResource("14_ly1hm")
 [node name="Bstate_enemy_take_action" type="Node" parent="." unique_id=183916532]
 script = ExtResource("15_jswc0")
 
-[node name="Bstate_enemy_attack" type="Node" parent="." unique_id=1254270865]
-
-[node name="Bstate_enemy_use_item" type="Node" parent="." unique_id=1768210774]
-
-[node name="Bstate_enemy_cleanup" type="Node" parent="." unique_id=394673299]
-
 [node name="Bstate_enemy_end_action" type="Node" parent="." unique_id=1635081615]
+script = ExtResource("16_jswc0")
 
 [node name="Bstate_enemy_end_turn" type="Node" parent="." unique_id=805779480]
+script = ExtResource("17_sx3xb")

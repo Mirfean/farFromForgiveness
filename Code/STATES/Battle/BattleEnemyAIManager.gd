@@ -9,20 +9,46 @@ class_name BattleEnemyAiManager
 @export var stateManager: State_Factory_Battle
 
 var availableMinions: Array[Ludzik]
+var current_minion: Ludzik
+var current_action: Dictionary
+
+signal actionSelected
+
+func _ready() -> void:
+	#Nowa akcja state podpiąć itd
+	var start_enemy_turn = stateManager.get_state("Bstate_start_enemy_turn")
+	if start_enemy_turn:
+		start_enemy_turn.arrangeTeam.connect(startNewTurn)
+	
+	var enemy_choose_minion = stateManager.get_state("Bstate_enemy_choose_minion")
+	if enemy_choose_minion:
+		enemy_choose_minion.StartCalculation.connect(getAction)
+		actionSelected.connect(enemy_choose_minion.MinionSelected)
+	
+	if stateManager.get_state("Bstate_enemy_take_action"):
+		stateManager.get_state("Bstate_enemy_take_action").performAction.connect(useAction)
+
+func getAction():
+	var minion = pullRandomMinion()
+	print("Calling for " + minion.name)
+	var bestAction = turnManager.calculate_enemy_moves(minion)
+	
+	current_minion = minion
+	current_action = bestAction
+	
+	actionSelected.emit()
+
+func useAction():
+	await PerformAction(current_minion, current_action)
+	if availableMinions.size() > 0:
+		if stateManager.current_state is Bstate_enemy_take_action:
+			stateManager.current_state.NextStep(false)
+	elif stateManager.current_state is Bstate_enemy_take_action:
+		stateManager.current_state.NextStep(true)
 
 func startNewTurn(new_minions: Array):
 	availableMinions.clear()
 	availableMinions.append_array(new_minions)
-	#TODO Zacząć Bstate_enemy_choose_minion
-	while(availableMinions.size() > 0):
-		#Jak wraca po innym minionie niech będzie przeniesiony state w end_turn
-		var minion = pullRandomMinion()
-		print("Calling for " + minion.name)
-		#TODO Zacząć Bstate_enemy_take_action
-		var bestAction = turnManager.calculate_early_turn_moves(minion)
-		#chooseAction(bestActions)
-		await PerformAction(minion, bestAction)
-		#TODO Tu wysłać tego NextStep do take_Action i tam dać jakiś await
 		
 func pullRandomMinion()->Ludzik:
 	var minion = availableMinions.pop_at(randi() % availableMinions.size())
@@ -59,7 +85,7 @@ func PerformAction(minion: Ludzik, action: Dictionary):
 	#3. Wykonać obliczenia itd
 	
 	#TODO 4. Odpalić ekranik z walką (Ale to później) 
-
+	
 
 func MoveAction(minion: Ludzik, new_position: Vector2):
 	var path = mapManager.astargrid.get_point_path(minion.grid_position, new_position)
