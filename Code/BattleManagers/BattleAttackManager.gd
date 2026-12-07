@@ -2,6 +2,7 @@ extends Node
 class_name BattleAttackManager
 
 @export var teamManager: BattleTeamsManager
+@export var reqs: BattleResultManager
 
 func preview_attack(attacker: Ludzik,chosen_attack: String, defender: Ludzik):
 	#TODO chosen attack jakoś później rozkminić
@@ -33,7 +34,6 @@ func perform_attack(attacker: Ludzik, weapon: weapon_info, defender: Ludzik):
 			teamManager.find_and_kill(attacker)
 	
 	print("Hp after attack %s/%s vs %s/%s" % [attacker.stats.hp,attacker.stats.max_hp, defender.stats.hp, defender.stats.max_hp])
-	
 	#TODO Dodać tutaj post-attack checki typu -> Wyślij do broni że spada jej wytrzymałość, zużywają się rzeczy, spada mana itd
 
 func counter_check(attacker: Ludzik, defender: Ludzik) -> bool:

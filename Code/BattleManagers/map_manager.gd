@@ -39,25 +39,7 @@ func _ready() -> void:
 	astargrid.default_compute_heuristic = AStarGrid2D.HEURISTIC_MANHATTAN
 	astargrid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_MANHATTAN
 	astargrid.update()
-	set_obstacles()
 	setup_grid_from_tilemap()
-	astargrid.update()
-	
-
-func set_obstacles():
-	for x in range(map_size.x + grid_start.x, map_size.x):
-		for y in range(map_size.y + grid_start.y, map_size.y):
-			var coords = Vector2i(x, y)
-			var tile_data = main_tilemap.get_cell_tile_data(coords)
-			
-			if tile_data:
-				var is_solid = tile_data.get_custom_data("is_solid")
-				var move_cost = tile_data.get_custom_data("move_cost")
-				
-				if is_solid:
-					astargrid.set_point_solid(coords, true)
-				elif move_cost:
-					astargrid.set_point_weight_scale(coords, move_cost)
 
 func apply_mud_effect(target_tile: Vector2i):
 	#TODO ADD mud tile
@@ -65,9 +47,10 @@ func apply_mud_effect(target_tile: Vector2i):
 	astargrid.set_point_weight_scale(target_tile, 3.0)
 
 func setup_grid_from_tilemap():
-	astargrid.update()
-
 	for cell in main_tilemap.get_used_cells():
+		if not astargrid.is_in_bounds(cell.x, cell.y):
+			continue
+
 		var tile_data: TileData = main_tilemap.get_cell_tile_data(cell)
 		
 		if tile_data != null:

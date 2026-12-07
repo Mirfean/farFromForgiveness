@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://b44ji3v54kfcc" path="res://Code/STATES/Battle/Bstate_enemy_take_action.gd" id="15_jswc0"]
 [ext_resource type="Script" uid="uid://d3ga3xb3oteqd" path="res://Code/STATES/Battle/Bstate_enemy_end_action.gd" id="16_jswc0"]
 [ext_resource type="Script" uid="uid://buknp4iyewq0" path="res://Code/STATES/Battle/Bstate_enemy_end_turn.gd" id="17_sx3xb"]
+[ext_resource type="Script" uid="uid://dr0r3ksx5gspv" path="res://Code/STATES/Battle/EndBattle.gd" id="18_sx3xb"]
 
 [node name="BattleStateMachine" type="Node" unique_id=1425635360 node_paths=PackedStringArray("current_state")]
 script = ExtResource("1_yrjsm")
@@ -69,3 +70,7 @@ script = ExtResource("16_jswc0")
 
 [node name="Bstate_enemy_end_turn" type="Node" parent="." unique_id=805779480]
 script = ExtResource("17_sx3xb")
+
+[node name="Bstate_end_battle" type="Node" parent="." unique_id=1571585294]
+script = ExtResource("18_sx3xb")
+metadata/_custom_type_script = "uid://dr0r3ksx5gspv"

@@ -29,6 +29,12 @@ func _ready() -> void:
 		stateManager.get_state("Bstate_enemy_take_action").performAction.connect(useAction)
 
 func getAction():
+	if availableMinions.is_empty():
+		var current_state = stateManager.current_state
+		if current_state is Bstate_enemy_choose_minion:
+			current_state.Transitioned.emit(current_state, "Bstate_enemy_end_turn")
+		return
+
 	var minion = pullRandomMinion()
 	print("Calling for " + minion.name)
 	var bestAction = turnManager.calculate_enemy_moves(minion)

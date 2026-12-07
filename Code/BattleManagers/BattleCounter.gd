@@ -8,9 +8,13 @@ const default_values: Dictionary = {"rounds":0, "ally_deaths":0, "enemy_deaths":
 
 func _ready() -> void:
 	counters.clear()
-	counters = default_values.duplicate_deep()
+	setDefaultCounters()
 	teamsManager.AllyDied.connect(ally_died)
 	teamsManager.EnemyDied.connect(enemy_died)
+
+func setDefaultCounters():
+	for x in default_values:
+		counters[x] = default_values[x]
 
 func ally_died(minion: Ludzik):
 	counters["ally_deaths"] += 1

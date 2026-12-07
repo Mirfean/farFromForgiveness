@@ -15,7 +15,9 @@ func Enter():
 	#All other things should be handled in previous states
 	print_debug("player end action")
 	action_performed.emit()
-	battleReqs.checkAllRequirements()
+	if battleReqs.checkAllRequirements():
+		Transitioned.emit(self, "Bstate_end_battle")
+		return
 	
 	if len(selectionModule.selection_minions) > 0:
 		print("More minions to fight!")

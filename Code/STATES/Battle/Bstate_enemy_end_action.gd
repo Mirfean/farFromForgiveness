@@ -8,5 +8,7 @@ func _ready() -> void:
 		battleReqs = get_tree().get_first_node_in_group("BattleReqs")
 
 func Enter():
-	battleReqs.checkAllRequirements()
+	if battleReqs.checkAllRequirements():
+		Transitioned.emit(self, "Bstate_end_battle")
+		return
 	Transitioned.emit(self, "Bstate_enemy_choose_minion")

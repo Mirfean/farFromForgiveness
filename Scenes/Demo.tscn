@@ -26,6 +26,8 @@
 [ext_resource type="Script" uid="uid://bagu5c6q1gusk" path="res://Code/STATES/Battle/Battle_moves.gd" id="16_swxg5"]
 [ext_resource type="Script" uid="uid://dju4k3detvhth" path="res://Code/BattleManagers/BattleResultManager.gd" id="20_jr2p6"]
 [ext_resource type="Script" uid="uid://xlqp5mqlb4vw" path="res://Code/BattleManagers/BattleCounter.gd" id="21_w21b8"]
+[ext_resource type="Resource" uid="uid://decckyc128vfo" path="res://Resources/Battle Requirements/debug/all_enemies_dead.tres" id="21_xp8sf"]
+[ext_resource type="Resource" uid="uid://blyhdplsrh368" path="res://Resources/Battle Requirements/debug/all_allies_dead.tres" id="22_urg4o"]
 [ext_resource type="Script" uid="uid://dmtb8hlmmqlvt" path="res://addons/juicee/core/juicee_player.gd" id="23_d03iv"]
 [ext_resource type="Resource" uid="uid://cveh07d43gwu8" path="res://Resources/Characters Stats/demo_player2.tres" id="24_e3lie"]
 [ext_resource type="Script" uid="uid://8xfugwudyp6n" path="res://addons/juicee/effects/juicee_effect.gd" id="24_swxg5"]
@@ -159,10 +161,17 @@ metadata/_custom_type_script = "uid://7qmne8wawmx7"
 script = ExtResource("16_swxg5")
 metadata/_custom_type_script = "uid://bagu5c6q1gusk"
 
-[node name="BattleResultManager" type="Node" parent="BattleTurnManager" unique_id=301292280 node_paths=PackedStringArray("teamsManager", "battleCounter") groups=["BattleReqs"]]
+[node name="BattleResultManager" type="Node" parent="BattleTurnManager" unique_id=301292280 node_paths=PackedStringArray("stateMachine", "teamsManager", "battleCounter") groups=["BattleReqs"]]
 script = ExtResource("20_jr2p6")
+stateMachine = NodePath("../../BattleStateMachine")
 teamsManager = NodePath("../BattleTeamsManager")
 battleCounter = NodePath("../BattleCounter")
+winRequirements = {
+ExtResource("21_xp8sf"): false
+}
+loseRequirements = {
+ExtResource("22_urg4o"): false
+}
 metadata/_custom_type_script = "uid://dju4k3detvhth"
 
 [node name="BattleCounter" type="Node" parent="BattleTurnManager" unique_id=1891522656 node_paths=PackedStringArray("teamsManager")]
